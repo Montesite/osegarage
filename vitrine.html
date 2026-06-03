@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitrine Online — Osegarage Miniaturas Colecionáveis</title>
+  <meta name="description" content="Explore a vitrine online da Osegarage. Miniaturas premium, importadas e exclusivas para colecionadores.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#E85D04">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --laranja:      #E85D04;
+      --laranja-vivo: #FF6B1A;
+      --azul:         #0D4F8A;
+      --azul-claro:   #1A6CC8;
+      --branco:       #FFFFFF;
+      --preto:        #0A0A0A;
+      --cinza-brd:    #374151;
+      --ff-titulo:    'Bebas Neue', sans-serif;
+      --ff-cond:      'Barlow Condensed', sans-serif;
+      --ff-corpo:     'Barlow', sans-serif;
+      --tr:           0.3s ease;
+      --header-h:     80px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar { display: none; }
+
+    body {
+      font-family: var(--ff-corpo);
+      background: var(--preto);
+      color: var(--branco);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ══ BOTÕES ══ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--ff-cond);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all var(--tr);
+    }
+
+    /* ══ HEADER ══ */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(8, 10, 15, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .logo-wrap img { height: 52px; width: auto; display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-family: var(--ff-cond);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      transition: color var(--tr);
+    }
+    .nav-links a:hover { color: var(--laranja); }
+    .nav-links a.active { color: var(--laranja); }
+
+    .nav-cta {
+      font-family: var(--ff-cond);
+      font-size: 0.85rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: var(--laranja) !important;
+      color: var(--branco) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 6px;
+      border: 2px solid var(--laranja);
+      transition: all var(--tr);
+    }
+    .nav-cta:hover {
+      background: var(--laranja-vivo) !important;
+      border-color: var(--laranja-vivo) !important;
+      color: var(--branco) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--branco);
+      border-radius: 2px;
+      transition: all var(--tr);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ══ NAV MOBILE ══ */
+    #navMenu {
+      position: fixed;
+      top: var(--header-h);
+      left: 0; right: 0;
+      background: rgba(8, 10, 15, 0.98);
+      backdrop-filter: blur(14px);
+      z-index: 999;
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    #navMenu.open {
+      max-height: 440px;
+      padding: 20px 0 28px;
+    }
+    #navMenu a {
+      display: block;
+      font-family: var(--ff-cond);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      padding: 14px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color var(--tr), background var(--tr);
+    }
+    #navMenu a:hover { color: var(--laranja); background: rgba(232,93,4,0.06); }
+    #navMenu a.active { color: var(--laranja); }
+    #navMenu .nav-cta {
+      display: block;
+      margin: 16px 24px 0;
+      text-align: center;
+      border-radius: 6px;
+      padding: 14px 24px !important;
+    }
+
+    /* ══ IFRAME WRAPPER ══ */
+    #vitrine-frame {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      border: none;
+      display: block;
+      width: 100%;
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 1023px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 767px) {
+      :root { --header-h: 66px; }
+      .logo-wrap img { height: 42px; }
+    }
+    @media (max-width: 479px) {
+      :root { --header-h: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════ HEADER ══════ -->
+  <header id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-wrap" aria-label="Osegarage — voltar ao início">
+        <img src="images/logo.png" alt="Osegarage Miniaturas Colecionáveis" loading="eager">
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#produtos">Produtos</a>
+        <a href="vitrine.html" class="active">Vitrine</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#premium">Plano Premium</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contato">Contato</a>
+        <a href="https://wa.me/5554994205545" target="_blank" rel="noopener noreferrer" class="nav-cta">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- nav mobile -->
+  <nav id="navMenu" aria-label="Menu mobile">
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#produtos">Produtos</a>
+    <a href="vitrine.html" class="active">Vitrine</a>
+    <a href="index.html#como-comprar">Como comprar</a>
+    <a href="index.html#premium">Plano Premium</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="index.html#contato">Contato</a>
+    <a href="https://wa.me/5554994205545" target="_blank" rel="noopener noreferrer" class="nav-cta">
+      <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+    </a>
+  </nav>
+
+  <!-- ══════ VITRINE IFRAME ══════ -->
+  <iframe
+    id="vitrine-frame"
+    src="https://osegarage.egestor.com.br/vitrine/"
+    title="Vitrine Online Osegarage"
+    allowfullscreen
+  ></iframe>
+
+
+  <script>
+    /* ── HAMBURGER ── */
+    const hamburger = document.getElementById('hamburger');
+    const navMenu   = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    navMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ── IFRAME HEIGHT ── */
+    const frame = document.getElementById('vitrine-frame');
+    function setFrameHeight() {
+      const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 80;
+      frame.style.height = (window.innerHeight - headerH) + 'px';
+    }
+    setFrameHeight();
+    window.addEventListener('resize', setFrameHeight);
+  </script>
+</body>
+</html>
